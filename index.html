@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9.9元名校学霸体验课 - 毓才教育</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            // 已填入您的 Public Key
+            emailjs.init("qLYunulKNpTGMv34Y");
+        })();
+    </script>
+    <style>
+        :root {
+            /* 保持之前的智慧紫+活力橙配色 */
+            --primary: #4F46E5;      
+            --primary-light: #EEF2FF;
+            --secondary: #0EA5E9;    
+            --accent: #F97316;       
+            --bg-body: #F8FAFC;
+            --text-main: #1E293B;
+            --text-sub: #64748B;
+            --success: #10B981;
+            --shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); padding-bottom: 90px; overflow-x: hidden; }
+
+        /* 顶部导航 */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px 0; box-shadow: 0 1px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        .brand { font-weight: 900; color: var(--primary); font-size: 1.4rem; letter-spacing: 1px; cursor: default; }
+
+        .container { max-width: 1000px; margin: 25px auto; padding: 0 15px; }
+
+        /* --- 1. 商品主卡片 --- */
+        .product-card { background: white; border-radius: 20px; overflow: hidden; display: flex; box-shadow: var(--shadow); margin-bottom: 40px; position: relative; }
+        .product-img { width: 50%; position: relative; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-img:hover img { transform: scale(1.05); }
+        .product-info { width: 50%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+
+        .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 15px; }
+        .currency { color: var(--accent); font-size: 1.5rem; font-weight: bold; }
+        .price { color: var(--accent); font-size: 4rem; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+        .price-old { color: var(--text-sub); text-decoration: line-through; font-size: 1.1rem; }
+        .tag { background: linear-gradient(90deg, #FFEDD5, #FFF7ED); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; border: 1px solid #FED7AA; }
+
+        .title { font-size: 2rem; font-weight: 900; margin-bottom: 15px; line-height: 1.3; color: #0F172A; }
+        .desc { background: var(--primary-light); color: var(--primary); padding: 15px; border-radius: 10px; margin-bottom: 25px; line-height: 1.6; font-size: 0.95rem; border-left: 4px solid var(--primary); }
+        
+        .tags-group { display: flex; gap: 15px; margin-bottom: 30px; }
+        .check-item { display: flex; align-items: center; gap: 6px; color: var(--text-sub); font-size: 0.9rem; }
+        .check-item i { color: var(--success); }
+
+        /* --- 2. 课程体系 (保留图表) --- */
+        .section-box { background: white; border-radius: 20px; padding: 50px 40px; margin-bottom: 40px; box-shadow: var(--shadow); }
+        .section-head { text-align: center; margin-bottom: 50px; }
+        .section-head h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 10px; color: #0F172A; }
+        .section-head p { color: var(--text-sub); font-size: 1.1rem; }
+        
+        .chart-layout { display: flex; align-items: center; gap: 40px; margin-bottom: 60px; }
+        .chart-text { flex: 1; }
+        .chart-box { flex: 1; height: 350px; position: relative; }
+        
+        .ability-list li { margin-bottom: 15px; display: flex; gap: 15px; align-items: flex-start; }
+        .ability-icon { width: 40px; height: 40px; background: var(--primary-light); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .ability-content h4 { font-size: 1.1rem; font-weight: bold; margin-bottom: 5px; }
+        .ability-content p { color: var(--text-sub); font-size: 0.9rem; line-height: 1.5; }
+
+        .timeline { position: relative; padding-left: 30px; border-left: 2px dashed #E2E8F0; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-dot { position: absolute; left: -39px; top: 0; width: 16px; height: 16px; background: white; border: 4px solid var(--primary); border-radius: 50%; }
+        .timeline-card { background: var(--bg-body); padding: 25px; border-radius: 15px; border: 1px solid #E2E8F0; transition: 0.3s; }
+        .timeline-card:hover { border-color: var(--primary); transform: translateX(10px); background: white; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .stage-tag { display: inline-block; background: var(--primary); color: white; padding: 4px 12px; border-radius: 30px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+        .stage-tag.middle { background: var(--secondary); }
+        .stage-tag.high { background: var(--accent); }
+        .timeline-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; }
+        .timeline-details { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sub-tag { background: white; border: 1px solid #CBD5E1; color: var(--text-sub); padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
+
+        /* --- 3. 全新设计的口碑见证 (替换押题) --- */
+        .reviews-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .review-msg-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 25px; transition: 0.3s; position: relative; }
+        .review-msg-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); background: white; border-color: var(--primary); }
+        
+        .user-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; border-bottom: 1px solid #EEE; padding-bottom: 15px; }
+        .u-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .u-info h4 { font-size: 0.95rem; font-weight: bold; color: var(--text-main); margin-bottom: 2px; }
+        .u-tags span { display: inline-block; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-right: 5px; background: white; border: 1px solid #ddd; color: #666; }
+        .u-tags span.highlight { border-color: var(--accent); color: var(--accent); background: #FFF7ED; }
+        
+        .msg-bubble { position: relative; background: white; padding: 15px; border-radius: 0 12px 12px 12px; border: 1px solid #eee; color: #444; font-size: 0.95rem; line-height: 1.6; }
+        .msg-bubble::before { content: ''; position: absolute; top: 0; left: -8px; width: 0; height: 0; border-top: 8px solid white; border-left: 8px solid transparent; }
+        
+        .star-rating { color: #FBBF24; font-size: 0.8rem; margin-top: 10px; text-align: right; }
+
+        /* --- 4. 互动翻牌游戏 --- */
+        .game-area { background: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%); border-radius: 20px; padding: 50px; text-align: center; color: white; margin-bottom: 40px; }
+        .game-title { font-size: 1.5rem; margin-bottom: 20px; font-weight: bold; }
+        .game-grid { display: flex; justify-content: center; gap: 20px; margin-top: 30px; perspective: 1000px; }
+        .card-flip { width: 140px; height: 180px; position: relative; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s; }
+        .card-flip.flipped { transform: rotateY(180deg); }
+        .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .face-front { background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
+        .face-back { background: white; color: var(--primary); transform: rotateY(180deg); font-weight: bold; padding: 10px; }
+
+        /* --- 5. 详情与表单 --- */
+        .detail-section { background: white; border-radius: 12px; padding: 40px; box-shadow: var(--shadow); margin-bottom: 30px; }
+        .subject-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 20px; }
+        .subject-box { background: #f8fbff; border: 1px solid #eef7ff; padding: 15px 20px; border-radius: 8px; display: flex; align-items: flex-start; gap: 15px; transition: 0.3s; }
+        .subject-box:hover { border-color: var(--secondary); background: white; box-shadow: 0 5px 10px rgba(0,0,0,0.05); }
+        .grade-badge { background: var(--primary); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; white-space: nowrap; margin-top: 2px; }
+        .grade-badge.middle { background: var(--secondary); }
+        .grade-badge.high { background: var(--accent); }
+        .subject-list { font-size: 0.95rem; color: #555; line-height: 1.6; }
+
+        /* 表单样式 */
+        .form-section { background: #eef7ff; padding: 40px; border-radius: 12px; border: 2px dashed var(--primary); position: relative; }
+        .form-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 5px 20px; border-radius: 20px; font-weight: bold; box-shadow: 0 5px 10px rgba(255,77,79,0.3); }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-input { width: 100%; padding: 14px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 1rem; outline: none; transition: 0.3s; background: white; }
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+        
+        .submit-btn { width: 100%; background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); color: white; padding: 16px; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 900; cursor: pointer; box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3); transition: 0.3s; }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(249, 115, 22, 0.4); }
+        .submit-btn:disabled { background: #CBD5E1; transform: none; box-shadow: none; cursor: not-allowed; }
+
+        /* 支付页 */
+        #success-page { display: none; text-align: center; padding: 80px 20px; min-height: 80vh; }
+        .success-card { background: white; max-width: 450px; margin: 0 auto; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); border-top: 5px solid var(--success); }
+        .qr-frame { padding: 15px; border: 2px dashed #E2E8F0; border-radius: 15px; margin: 20px 0; display: inline-block; }
+        .qr-frame img { width: 200px; height: 200px; }
+
+        /* 手机适配 */
+        @media (max-width: 768px) {
+            .product-card { flex-direction: column; }
+            .product-img { height: 250px; width: 100%; }
+            .product-info { width: 100%; padding: 25px; }
+            .chart-layout { flex-direction: column; }
+            .reviews-wrapper { grid-template-columns: 1fr; }
+            .game-grid { flex-wrap: wrap; }
+            .price { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-inner">
+            <span class="brand"><i class="fas fa-cube"></i> 毓才教育</span>
+        </div>
+    </header>
+
+    <div id="main-page">
+        <div class="container">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="学霸课堂">
+                    <div style="position:absolute; bottom:15px; left:15px; background:rgba(0,0,0,0.6); color:white; padding:5px 12px; border-radius:20px; font-size:0.8rem; backdrop-filter:blur(5px);">
+                        <i class="fas fa-fire"></i> 本周热销 1,208 单
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="price-row">
+                        <span class="currency">¥</span><span class="price">9.9</span>
+                        <span class="tag">限时特惠</span>
+                        <span class="price-old">原价 ¥199</span>
+                    </div>
+                    <h1 class="title">名校学霸1对1全科诊断体验课</h1>
+                    <div class="desc">
+                        包含：60分钟定制课 + 360°学科诊断报告 + 提分规划方案<br>
+                        <strong>特色：浙大/复旦等名校学霸亲授，懂题更懂你</strong>
+                    </div>
+                    <div class="tags-group">
+                        <span class="check-item"><i class="fas fa-check-circle"></i> 不满意随时退</span>
+                        <span class="check-item"><i class="fas fa-check-circle"></i> 定制化教学</span>
+                        <span class="check-item"><i class="fas fa-check-circle"></i> 全年级覆盖</span>
+                    </div>
+                    <button class="submit-btn" onclick="scrollToForm()">立即抢优惠名额</button>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-head">
+                    <h2>科学的课程培养体系</h2>
+                    <p>不仅是提分，更是五维能力的全面构建</p>
+                </div>
+                
+                <div class="chart-layout">
+                    <div class="chart-text">
+                        <ul class="ability-list">
+                            <li>
+                                <div class="ability-icon"><i class="fas fa-brain"></i></div>
+                                <div class="ability-content">
+                                    <h4>逻辑思维 (Logic)</h4>
+                                    <p>通过数理推演，培养举一反三的底层逻辑能力。</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="ability-icon"><i class="fas fa-book-reader"></i></div>
+                                <div class="ability-content">
+                                    <h4>深度理解 (Deep Reading)</h4>
+                                    <p>在语文英语教学中，强化文本解构与共情能力。</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="ability-icon"><i class="fas fa-stopwatch"></i></div>
+                                <div class="ability-content">
+                                    <h4>应试技巧 (Exam Skill)</h4>
+                                    <p>学霸独家解题大招，提升做题速度与准确率。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="abilityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="stage-tag">小学阶段 (G1-G6)</span>
+                            <div class="timeline-title">兴趣启蒙与习惯养成</div>
+                            <div class="timeline-details">
+                                <span class="sub-tag">语文阅读</span><span class="sub-tag">数学思维</span><span class="sub-tag">英语绘本</span><span class="sub-tag">科学实验</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="border-color:var(--secondary)"></div>
+                        <div class="timeline-card">
+                            <span class="stage-tag middle">初中阶段 (G7-G9)</span>
+                            <div class="timeline-title">知识骨架构建与中考冲刺</div>
+                            <div class="timeline-details">
+                                <span class="sub-tag">全科覆盖</span><span class="sub-tag">物理化学生物</span><span class="sub-tag">历史政治地理</span><span class="sub-tag">社会科学</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="border-color:var(--accent)"></div>
+                        <div class="timeline-card">
+                            <span class="stage-tag high">高中阶段 (G10-G12)</span>
+                            <div class="timeline-title">高阶思维与强基选考</div>
+                            <div class="timeline-details">
+                                <span class="sub-tag">9科深度精讲</span><span class="sub-tag">7选3技术</span><span class="sub-tag">志愿规划</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box" style="background:#FFF7ED; border:1px solid #FFEDD5;">
+                <div class="section-head">
+                    <h2 style="color:#C2410C; margin-bottom:5px;">🌟 金杯银杯，不如家长口碑</h2>
+                    <p>数万家庭的信任选择，真实反馈见证改变</p>
+                </div>
+                
+                <div class="reviews-wrapper">
+                    <div class="review-msg-card">
+                        <div class="user-header">
+                            <img src="https://api.dicebear.com/7.x/miniavs/svg?seed=1" class="u-img" alt="头像">
+                            <div class="u-info">
+                                <h4>李子涵妈妈 (初二)</h4>
+                                <div class="u-tags">
+                                    <span class="highlight">数学进步20分</span>
+                                    <span>几何开窍</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="msg-bubble">
+                            以前孩子最怕做辅助线，毓才的老师讲了“模型法”之后，现在看到图就知道怎么画了！这次期中考数学直接上了110，太感谢了！
+                        </div>
+                        <div class="star-rating">★★★★★</div>
+                    </div>
+
+                    <div class="review-msg-card">
+                        <div class="user-header">
+                            <img src="https://api.dicebear.com/7.x/miniavs/svg?seed=8" class="u-img" alt="头像">
+                            <div class="u-info">
+                                <h4>王浩爸爸 (高三)</h4>
+                                <div class="u-tags">
+                                    <span class="highlight">物理赋分98</span>
+                                    <span>目标浙大</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="msg-bubble">
+                            给孩子找过很多机构，还是学霸老师最靠谱。他们懂现在高考考什么，讲的解题技巧学校里根本听不到。物理成绩起飞了！
+                        </div>
+                        <div class="star-rating">★★★★★</div>
+                    </div>
+
+                    <div class="review-msg-card">
+                        <div class="user-header">
+                            <img src="https://api.dicebear.com/7.x/miniavs/svg?seed=3" class="u-img" alt="头像">
+                            <div class="u-info">
+                                <h4>张悦妈妈 (小五)</h4>
+                                <div class="u-tags">
+                                    <span class="highlight">习惯养成</span>
+                                    <span>主动学习</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="msg-bubble">
+                            9.9元的课本来没抱希望，结果给的测评报告比几千块的还详细！指出了孩子计算马虎的根源，现在每天回家主动打卡。
+                        </div>
+                        <div class="star-rating">★★★★★</div>
+                    </div>
+
+                    <div class="review-msg-card">
+                        <div class="user-header">
+                            <img src="https://api.dicebear.com/7.x/miniavs/svg?seed=5" class="u-img" alt="头像">
+                            <div class="u-info">
+                                <h4>陈辰家长 (高一)</h4>
+                                <div class="u-tags">
+                                    <span>技术选考</span>
+                                    <span>编程入门</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="msg-bubble">
+                            高中技术课很多地方都没老师教，幸好毓才有专门的计算机系学长带，Python讲得深入浅出，孩子非常有信心。
+                        </div>
+                        <div class="star-rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <h3 style="font-size:1.5rem; margin-bottom:10px;"><i class="fas fa-gift"></i> 每日翻牌：抽取学霸秘籍</h3>
+                <p style="opacity:0.8">点开卡片，获取一个高效学习法</p>
+                <div class="game-grid">
+                    <div class="card-flip" onclick="this.classList.toggle('flipped')">
+                        <div class="card-face face-front">
+                            <i class="fas fa-question" style="font-size:2rem;"></i>
+                        </div>
+                        <div class="card-face face-back">
+                            <div style="font-size:2rem; margin-bottom:5px;">🍅</div>
+                            <div>番茄工作法<br>专注25分钟</div>
+                        </div>
+                    </div>
+                    <div class="card-flip" onclick="this.classList.toggle('flipped')">
+                        <div class="card-face face-front">
+                            <i class="fas fa-star" style="font-size:2rem;"></i>
+                        </div>
+                        <div class="card-face face-back">
+                            <div style="font-size:2rem; margin-bottom:5px;">📝</div>
+                            <div>费曼学习法<br>以教代学</div>
+                        </div>
+                    </div>
+                    <div class="card-flip" onclick="this.classList.toggle('flipped')">
+                        <div class="card-face face-front">
+                            <i class="fas fa-gem" style="font-size:2rem;"></i>
+                        </div>
+                        <div class="card-face face-back">
+                            <div style="font-size:2rem; margin-bottom:5px;">🎁</div>
+                            <div style="color:var(--accent)">彩蛋口令<br><strong>YC666</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-head" style="margin-bottom:30px;">
+                    <h3>全科覆盖 · 定制提升</h3>
+                </div>
+                
+                <div class="subject-grid">
+                    <div class="subject-box">
+                        <div class="grade-badge">小学部</div>
+                        <div class="subject-list">语文、数学、英语、科学</div>
+                    </div>
+                    <div class="subject-box">
+                        <div class="grade-badge middle">初中部</div>
+                        <div class="subject-list">语文、数学、英语、物理、化学、生物、历史、政治、地理、社会、科学</div>
+                    </div>
+                    <div class="subject-box">
+                        <div class="grade-badge high">高中部</div>
+                        <div class="subject-list">语文、数学、英语、历史、政治、地理、物理、化学、生物、技术</div>
+                    </div>
+                </div>
+
+                <div class="form-section" id="bookingForm">
+                    <div class="form-badge">报名</div>
+                    <div style="text-align:center; margin-bottom:25px; color:var(--primary); font-weight:bold; font-size:1.3rem;">
+                        📝 填写报名信息
+                    </div>
+                    <form id="courseForm" onsubmit="submitAndJump(event)">
+                        <div class="form-group">
+                            <input type="text" class="form-input" id="p_name" placeholder="孩子姓名" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select class="form-input" id="p_province" required>
+                                <option value="" disabled selected>选择所在省份/地区</option>
+                                <option value="浙江省">浙江省</option>
+                                <option value="江苏省">江苏省</option>
+                                <option value="上海市">上海市</option>
+                                <option value="北京市">北京市</option>
+                                <option value="天津市">天津市</option>
+                                <option value="重庆市">重庆市</option>
+                                <option value="安徽省">安徽省</option>
+                                <option value="福建省">福建省</option>
+                                <option value="江西省">江西省</option>
+                                <option value="山东省">山东省</option>
+                                <option value="河南省">河南省</option>
+                                <option value="湖北省">湖北省</option>
+                                <option value="湖南省">湖南省</option>
+                                <option value="广东省">广东省</option>
+                                <option value="广西壮族自治区">广西壮族自治区</option>
+                                <option value="海南省">海南省</option>
+                                <option value="四川省">四川省</option>
+                                <option value="贵州省">贵州省</option>
+                                <option value="云南省">云南省</option>
+                                <option value="陕西省">陕西省</option>
+                                <option value="甘肃省">甘肃省</option>
+                                <option value="青海省">青海省</option>
+                                <option value="河北省">河北省</option>
+                                <option value="山西省">山西省</option>
+                                <option value="辽宁省">辽宁省</option>
+                                <option value="吉林省">吉林省</option>
+                                <option value="黑龙江省">黑龙江省</option>
+                                <option value="内蒙古自治区">内蒙古自治区</option>
+                                <option value="宁夏回族自治区">宁夏回族自治区</option>
+                                <option value="新疆维吾尔自治区">新疆维吾尔自治区</option>
+                                <option value="西藏自治区">西藏自治区</option>
+                                <option value="香港">香港</option>
+                                <option value="澳门">澳门</option>
+                                <option value="台湾">台湾</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" class="form-input" id="p_grade" placeholder="就读年级 (如：高一)" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select class="form-input" id="p_subject" required>
+                                <option value="" disabled selected>选择想体验的科目</option>
+                                <option value="数学">数学</option>
+                                <option value="英语">英语</option>
+                                <option value="语文">语文</option>
+                                <option value="物理">物理</option>
+                                <option value="化学">化学</option>
+                                <option value="生物">生物</option>
+                                <option value="历史">历史</option>
+                                <option value="政治">政治</option>
+                                <option value="地理">地理</option>
+                                <option value="科学">科学 (小学/初中)</option>
+                                <option value="社会">社会 (初中)</option>
+                                <option value="技术">技术 (高中)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" class="form-input" id="p_phone" placeholder="家长联系电话" required>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" class="form-input" id="p_wechat" placeholder="家长微信号 (方便顾问添加)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea class="form-input" id="p_note" rows="2" placeholder="备注需求：如孩子数学几何薄弱..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">提交订单并支付 (¥9.9)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-page">
+        <div class="success-card">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 style="font-size:1.8rem; margin-bottom:10px;">报名提交成功！</h2>
+            <p style="color:#666;">名额已锁定，请完成最后一步</p>
+
+            <div class="qr-frame">
+                <img src="pay.jpg" alt="支付二维码">
+            </div>
+            
+            <div style="font-size:1.2rem; font-weight:bold; color:var(--text-main);">
+                请扫码支付 <span style="color:var(--accent); font-size:1.5rem;">¥ 9.90</span>
+            </div>
+            
+            <div class="order-id" style="margin-top:15px;">订单号：<span id="orderIdDisplay">--</span></div>
+            
+            <div style="background:#F0F9FF; padding:15px; border-radius:10px; margin-top:20px; font-size:0.9rem; color:#0369A1; text-align:left;">
+                <i class="fas fa-bell"></i> <strong>温馨提示：</strong><br>
+                无需截图反馈，系统后台会自动核对。<br>
+                顾问老师将在 30 分钟内添加您的微信，请留意通过。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化图表
+        const ctx = document.getElementById('abilityChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['逻辑思维', '记忆力', '专注力', '应试技巧', '知识储备', '学习习惯'],
+                datasets: [{
+                    label: '提升前',
+                    data: [50, 60, 55, 40, 60, 45],
+                    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                    borderColor: '#94a3b8',
+                    borderWidth: 2
+                }, {
+                    label: '毓才特训后',
+                    data: [90, 85, 95, 90, 95, 88],
+                    backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                    borderColor: '#4F46E5',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#4F46E5'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { suggestedMin: 0, suggestedMax: 100 } }
+            }
+        });
+
+        function scrollToForm() {
+            document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitAndJump(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+            btn.innerText = "正在创建订单...";
+            btn.disabled = true;
+
+            const orderId = "YC" + Date.now().toString().slice(-8);
+
+            var templateParams = {
+                from_name: document.getElementById('p_name').value + " (家长)",
+                phone: document.getElementById('p_phone').value,
+                message: "【新订单】\n" +
+                         "订单号：" + orderId + "\n" +
+                         "省份：" + document.getElementById('p_province').value + "\n" +
+                         "年级：" + document.getElementById('p_grade').value + "\n" +
+                         "科目：" + document.getElementById('p_subject').value + "\n" +
+                         "微信号：" + document.getElementById('p_wechat').value + "\n" +
+                         "备注：" + document.getElementById('p_note').value + "\n" +
+                         "(用户已到达支付页面)"
+            };
+
+            emailjs.send('service_54gk94e', 'template_n829hnm', templateParams)
+                .then(function(response) {
+                    document.getElementById('main-page').style.display = 'none';
+                    document.getElementById('success-page').style.display = 'block';
+                    document.getElementById('orderIdDisplay').innerText = orderId;
+                    window.scrollTo(0, 0);
+                }, function(error) {
+                    alert('网络拥堵，请稍后再试。');
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
